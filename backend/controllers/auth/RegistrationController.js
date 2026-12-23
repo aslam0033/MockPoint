@@ -1,8 +1,8 @@
 
-import User from "../models/User.js";
+import User from "../../models/User.js";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
-import transporter from "../config/nodemailer.js";
+import transporter from "../../config/nodemailer.js";
 
 const registrationController = async (req, res) => {
 
@@ -93,7 +93,7 @@ const registrationController = async (req, res) => {
 
         // 10. Send success response
         res.status(201).json({
-            message: "Registration successful. Please verify your email using the OTP sent to your email address."
+            message: "Please verify your email using the OTP sent to your email address."
         });
 
         
