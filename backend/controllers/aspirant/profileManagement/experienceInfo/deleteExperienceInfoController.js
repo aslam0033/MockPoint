@@ -1,6 +1,6 @@
 
 import mongoose from "mongoose";
-import Aspirant from "../../../models/Aspirant.js";
+import Aspirant from "../../../../models/Aspirant.js";
 
 const deleteExperienceInfo = async (req, res) => {
   try {

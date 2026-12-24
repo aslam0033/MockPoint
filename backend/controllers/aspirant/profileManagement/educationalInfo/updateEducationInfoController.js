@@ -1,5 +1,5 @@
 
-import Aspirant from "../../../models/Aspirant.js";
+import Aspirant from "../../../../models/Aspirant.js";
 
 const updateEducationInfo = async (req, res) => {
   try {
