@@ -3,11 +3,7 @@ import Aspirant from "../../../../models/Aspirant.js";
 
 const readExperienceInfo = async (req, res) => {
   try {
-    if (req.user.role !== "aspirant") {
-      return res.status(403).json({
-        error: "Only aspirants can access experience information"
-      });
-    }
+    
 
     const aspirant = await Aspirant.findOne({
       userId: req.user.id

@@ -3,11 +3,6 @@ import Aspirant from "../../../../models/Aspirant.js";
 
 const deleteEducationInfo = async (req, res) => {
   try {
-    if (req.user.role !== "aspirant") {
-      return res.status(403).json({
-        error: "Only aspirants can delete education information"
-      });
-    }
 
     const { field } = req.body;
 

@@ -3,11 +3,7 @@ import Aspirant from "../../../../models/Aspirant.js";
 
 const updatePersonalInfo = async (req, res) => {
   try {
-    if (req.user.role !== "aspirant") {
-      return res.status(403).json({
-        error: "Only aspirants can update personal information"
-      });
-    }
+   
 
     const allowedFields = [
       "fullName",

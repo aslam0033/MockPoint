@@ -3,11 +3,7 @@ import Aspirant from "../../../../models/Aspirant.js";
 
 const updateEducationInfo = async (req, res) => {
   try {
-    if (req.user.role !== "aspirant") {
-      return res.status(403).json({
-        error: "Only aspirants can update education information"
-      });
-    }
+    
 
     const allowedFields = [
       "highestQualification",

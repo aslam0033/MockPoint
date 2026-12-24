@@ -10,11 +10,7 @@ const allowedFields = [
 
 const createLink = async (req, res) => {
   try {
-    if (req.user.role !== "aspirant") {
-      return res.status(403).json({
-        error: "Only aspirants can create resume and links"
-      });
-    }
+    
 
     const resumeAndLinks = {};
 

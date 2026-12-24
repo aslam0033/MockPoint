@@ -33,10 +33,13 @@ import createLink from './controllers/aspirant/profileManagement/links/createlin
 import readLink from './controllers/aspirant/profileManagement/links/readlinkController.js'
 import updateLink from './controllers/aspirant/profileManagement/links/updatelinkController.js'
 import deleteLink from './controllers/aspirant/profileManagement/links/deletelinkController.js'
+
+import aspirantMiddleware from './middlewares/aspirantCheck.js';
 dns.setServers(["8.8.8.8","8.8.4.4"])
 
 const app = express();
 app.use(express.json())
+app.use("/aspirant/profile", aspirantMiddleware)
 connectDB();
 
 //Authentication

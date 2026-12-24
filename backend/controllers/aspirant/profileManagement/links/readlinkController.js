@@ -3,11 +3,7 @@ import Aspirant from "../../../../models/Aspirant.js";
 
 const readLink = async (req, res) => {
   try {
-    if (req.user.role !== "aspirant") {
-      return res.status(403).json({
-        error: "Only aspirants can access resume and links"
-      });
-    }
+    
 
     const aspirant = await Aspirant.findOne({
       userId: req.user.id

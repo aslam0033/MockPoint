@@ -4,11 +4,7 @@ import Aspirant from "../../../../models/Aspirant.js";
 
 const deleteExperienceInfo = async (req, res) => {
   try {
-    if (req.user.role !== "aspirant") {
-      return res.status(403).json({
-        error: "Only aspirants can delete experience information"
-      });
-    }
+    
 
     const { field, entryId } = req.body;
 

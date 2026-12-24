@@ -3,11 +3,7 @@ import Aspirant from "../../../../models/Aspirant.js";
 
 const updateExperienceInfo = async (req, res) => {
   try {
-    if (req.user.role !== "aspirant") {
-      return res.status(403).json({
-        error: "Only aspirants can update experience information"
-      });
-    }
+    
 
     const allowedFields = [
       "experienceLevel",
