@@ -13,6 +13,26 @@ import createPersonalInfo from './controllers/aspirant/profileManagement/persona
 import readPersonalInfo from './controllers/aspirant/profileManagement/personalInfo/readPersonalInfoController.js';
 import updatePersonalInfo from './controllers/aspirant/profileManagement/personalInfo/updatePersonalInfoController.js';
 import deletePersonalInfo from './controllers/aspirant/profileManagement/personalInfo/deletePersonalInfoController.js';
+//education info
+import createEducationInfo from './controllers/aspirant/profileManagement/educationalInfo/createEducationInfoController.js';
+import readEducationInfo from './controllers/aspirant/profileManagement/educationalInfo/readEducationInfoController.js';
+import updateEducationInfo from './controllers/aspirant/profileManagement/educationalInfo/updateEducationInfoController.js';
+import deleteEducationInfo from './controllers/aspirant/profileManagement/educationalInfo/deleteEducationInfoController.js';
+//skills info
+import createSkillsInfo from './controllers/aspirant/profileManagement/skillsInfo/createSkillsController.js';
+import readSkillsInfo from './controllers/aspirant/profileManagement/skillsInfo/readSkillsController.js';
+import updateSkillsInfo from './controllers/aspirant/profileManagement/skillsInfo/updateSkillsController.js';
+import deleteSkillsInfo from './controllers/aspirant/profileManagement/skillsInfo/deleteSkillsController.js';
+//experience info
+import createExperienceInfo from './controllers/aspirant/profileManagement/experienceInfo/createExperienceInfoController.js'
+import readExperienceInfo from './controllers/aspirant/profileManagement/experienceInfo/readExperienceInfoController.js'
+import updateExperienceInfo from './controllers/aspirant/profileManagement/experienceInfo/updateExperienceInfoController.js'
+import deleteExperienceInfo from './controllers/aspirant/profileManagement/experienceInfo/deleteExperienceInfoController.js'
+//links info
+import createLink from './controllers/aspirant/profileManagement/links/createlinkController.js'
+import readLink from './controllers/aspirant/profileManagement/links/readlinkController.js'
+import updateLink from './controllers/aspirant/profileManagementlinks/updatelinkController.js'
+import deleteLink from './controllers/aspirant/profileManagement/links/deletelinkController.js'
 dns.setServers(["8.8.8.8","8.8.4.4"])
 
 const app = express();
@@ -31,7 +51,27 @@ app.post("/reset-password",resetPasswordController)
 // personal Info
 app.get("/aspirant/profile/personal-info",readPersonalInfo);
 app.post("/aspirant/profile/personal-info",createPersonalInfo);
-app.get("/aspirant/profile/personal-info",updatePersonalInfo);
-app.get("/aspirant/profile/personal-info",deletePersonalInfo);
+app.put("/aspirant/profile/personal-info",updatePersonalInfo);
+app.delte("/aspirant/profile/personal-info",deletePersonalInfo);
+// education Info
+app.get("/aspirant/profile/education-info",readEducationInfo);
+app.post("/aspirant/profile/education-info",createEducationInfo);
+app.put("/aspirant/profile/education-info",updateEducationInfo);
+app.delte("/aspirant/profile/education-info",deleteEducationInfo);
+// skills Info
+app.get("/aspirant/profile/skills-info",readSkillsInfo);
+app.post("/aspirant/profile/skills-info",createSkillsInfo);
+app.put("/aspirant/profile/skills-info",updateSkillsInfo);
+app.delte("/aspirant/profile/skills-info",deleteSkillsInfo);
+// experience Info
+app.get("/aspirant/profile/experience-info",createExperienceInfo);
+app.post("/aspirant/profile/experience-info",readExperienceInfo);
+app.put("/aspirant/profile/experience-info",updateExperienceInfo);
+app.delte("/aspirant/profile/experience-info",deleteExperienceInfo);
+// links Info
+app.get("/aspirant/profile/links",createLink);
+app.post("/aspirant/profile/links",readLinkLink);
+app.put("/aspirant/profile/links",updateLink);
+app.delte("/aspirant/profile/links",deleteLink);
 
 app.listen(3000,()=>{console.log("Server Started")})
