@@ -15,8 +15,9 @@ const createPersonalInfo = async (req, res) => {
       country,
       bio
     } = req.body;
+console.log(req.body);
 
-    if (!fullName || !fullName.trim()) {
+    if (!fullName) {
       return res.status(400).json({
         error: "Full name is required"
       });
@@ -43,15 +44,10 @@ const createPersonalInfo = async (req, res) => {
       bio
     };
 
-    const aspirant = await Aspirant.findOneAndUpdate(
-      { userId: req.user.id },
-      { $set: { personalInfo } },
-      {
-        new: true,
-        upsert: true,
-        runValidators: true
-      }
-    );
+    const aspirant = new Aspirant({
+      userId: req.user.id,
+      personalInfo
+    });
 
     return res.status(201).json({
       message: "Personal information created successfully",

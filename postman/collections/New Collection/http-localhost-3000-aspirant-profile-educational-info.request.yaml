@@ -1,0 +1,28 @@
+$kind: http-request
+name: http://localhost:3000/aspirant/profile/educational-info
+description: ""
+url: http://localhost:3000/aspirant/profile/educational-info
+method: POST
+headers:
+  Authorization: |
+    Bearer     eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+body:
+  type: json
+  content: "{\r
+
+    \  \"highestQualification\": \"Bachelor of Computer Applications\",\r
+
+    \  \"institution\": \"KLE Society's S. Nijalingappa College\",\r
+
+    \  \"course\": \"BCA\",\r
+
+    \  \"specialization\": \"Computer Science\",\r
+
+    \  \"graduationYear\": 2027,\r
+
+    \  \"educationStatus\": \"Pursuing\"\r
+
+    }"
+auth:
+  type: noauth
+order: 1000
