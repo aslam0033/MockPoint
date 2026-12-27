@@ -73,8 +73,8 @@ app.post("/aspirant/profile/experience-info",createExperienceInfo);
 app.put("/aspirant/profile/experience-info",updateExperienceInfo);
 app.delete("/aspirant/profile/experience-info",deleteExperienceInfo);
 // links Info
-app.get("/aspirant/profile/links",createLink);
-app.post("/aspirant/profile/links",readLink);
+app.get("/aspirant/profile/links",readLink);
+app.post("/aspirant/profile/links",createLink);
 app.put("/aspirant/profile/links",updateLink);
 app.delete("/aspirant/profile/links",deleteLink);
 

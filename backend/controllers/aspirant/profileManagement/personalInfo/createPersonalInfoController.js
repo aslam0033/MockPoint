@@ -3,7 +3,11 @@ import Aspirant from "../../../../models/Aspirant.js";
 
 const createPersonalInfo = async (req, res) => {
   try {
-    
+    if (req.user.role !== "aspirant") {
+      return res.status(403).json({
+        error: "Only aspirants can create personal information"
+      });
+    }
 
     const {
       fullName,
@@ -15,9 +19,8 @@ const createPersonalInfo = async (req, res) => {
       country,
       bio
     } = req.body;
-console.log(req.body);
 
-    if (!fullName) {
+    if (!fullName || !fullName.trim()) {
       return res.status(400).json({
         error: "Full name is required"
       });
@@ -44,10 +47,15 @@ console.log(req.body);
       bio
     };
 
-    const aspirant = new Aspirant({
-      userId: req.user.id,
-      personalInfo
-    });
+    const aspirant = await Aspirant.findOneAndUpdate(
+      { userId: req.user.id },
+      { $set: { personalInfo } },
+      {
+        new: true,
+        upsert: true,
+        runValidators: true
+      }
+    );
 
     return res.status(201).json({
       message: "Personal information created successfully",
