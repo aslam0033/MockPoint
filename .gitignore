@@ -40,10 +40,6 @@ build/Release
 # Dependency directories
 node_modules/
 .env
-Category.js
-Topic.js
-getAllCategories.js
-getCategoryById.js
 jspm_packages/
 
 # Snowpack dependency directory (https://snowpack.dev/)
